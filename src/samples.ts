@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import type Anthropic from "@anthropic-ai/sdk";
 
 export type Size = "small" | "medium" | "large";
 
@@ -9,7 +10,7 @@ export interface Sample {
   sampleFile: string;
   charCount: number;
   payload: {
-    messages: { role: "user" | "assistant"; content: string }[];
+    messages: Anthropic.MessageParam[];
     system?: string;
     tools?: unknown[];
   };
@@ -33,6 +34,11 @@ export function loadSamples(): Sample[] {
       continue;
     }
 
+    if (category === "images") {
+      samples.push(...loadImages());
+      continue;
+    }
+
     const dir = join(ROOT, category);
     const files = readdirSync(dir)
       .filter((f) => f.endsWith(".txt"))
@@ -53,6 +59,42 @@ export function loadSamples(): Sample[] {
   }
 
   return samples;
+}
+
+function loadImages(): Sample[] {
+  const dir = join(ROOT, "images");
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith(".png"))
+    .sort();
+  const out: Sample[] = [];
+  for (const file of files) {
+    const buf = readFileSync(join(dir, file));
+    const base64 = buf.toString("base64");
+    out.push({
+      category: "images",
+      size: "n/a",
+      sampleFile: file,
+      charCount: 0,
+      payload: {
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "image",
+                source: {
+                  type: "base64",
+                  media_type: "image/png",
+                  data: base64,
+                },
+              },
+            ],
+          },
+        ],
+      },
+    });
+  }
+  return out;
 }
 
 function loadProduction(): Sample | null {

@@ -18,7 +18,7 @@ function getClient(): Anthropic {
 }
 
 export interface CountTokensInput {
-  messages: { role: "user" | "assistant"; content: string }[];
+  messages: Anthropic.MessageParam[];
   system?: string;
   tools?: unknown[];
 }
