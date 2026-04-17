@@ -1,0 +1,1083 @@
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[int, int]] = [sorted_intervals[0]]
+    for start, end in sorted_intervals[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end:
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, reset_timeout: float = 30.0) -> None:
+        self._failures = 0
+        self._threshold = failure_threshold
+        self._reset_timeout = reset_timeout
+        self._opened_at: float | None = None
+
+    def record_success(self) -> None:
+        self._failures = 0
+        self._opened_at = None
+
+    def record_failure(self) -> None:
+        self._failures += 1
+        if self._failures >= self._threshold:
+            self._opened_at = time.monotonic()
+
+import logging
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+
+@contextmanager
+def transactional(session):
+    """Run a block inside a SQLAlchemy transaction with rollback on error."""
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        logger.exception("transaction rolled back")
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def chunk(iterable, size):
+    bucket: list = []
+    for item in iterable:
+        bucket.append(item)
+        if len(bucket) == size:
+            yield bucket
+            bucket = []
+    if bucket:
+        yield bucket
+
+from __future__ import annotations
+import asyncio
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_id: str
+    items: tuple["LineItem", ...] = field(default_factory=tuple)
+
+    @property
+    def total(self) -> int:
+        return sum(item.unit_price * item.quantity for item in self.items)
+
+@dataclass(frozen=True)
+class LineItem:
+    sku: str
+    quantity: int
+    unit_price: int
+
+async def fetch_orders(customer_id: str) -> list[Order]:
+    """Retrieve all orders for the given customer concurrently."""
+    async with aiohttp.ClientSession() as session:
+        ids = await _list_order_ids(session, customer_id)
+        coros = [_fetch_order(session, oid) for oid in ids]
+        return list(await asyncio.gather(*coros))

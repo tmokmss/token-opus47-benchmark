@@ -1,0 +1,49 @@
+今回は React の Suspense と use フックを組み合わせて、データフェッチの宣言的な書き方を試してみる。従来の useEffect + useState によるフェッチパターンには、loading / error / data の三状態を毎回ハンドリングする必要があるという課題があった。Suspense を使えば、コンポーネントは「データが揃った状態」だけを記述すれば良くなる。
+
+TypeScript の satisfies 演算子は、リテラル型を保ちつつ型制約を後付けでチェックできるという、地味だが極めて有用な機能だ。例えば const config = { host: "localhost", port: 8080 } satisfies ServerConfig と書けば、config.port が number ではなく 8080 のリテラル型として推論される。
+
+分散システムにおける冪等性 (idempotency) は、retry とリトライ後の整合性を担保するために避けて通れない設計要件である。HTTP メソッドのうち GET, PUT, DELETE は仕様上 idempotent とされているが、POST は本質的に non-idempotent であり、Idempotency-Key ヘッダのような追加の仕組みが必要になる。
+
+Kubernetes の Pod は、しばしば「VM のようなもの」と説明されるが、これは正確ではない。Pod は複数のコンテナを共有ネットワーク・共有ストレージ空間にまとめる単位であり、sidecar pattern や ambassador pattern を実装する基本ユニットとなる。サイドカーとして Envoy proxy を注入する service mesh の構成は、その典型例である。
+
+機械学習における embeddings の評価には MTEB (Massive Text Embedding Benchmark) がデファクトスタンダードとなりつつある。日本語タスクに関しては JMTEB が存在し、retrieval, classification, clustering の各タスクを通じて、E5 系や multilingual-e5 系モデルがどの程度日本語を扱えるかを定量的に比較できる。
+
+今回は React の Suspense と use フックを組み合わせて、データフェッチの宣言的な書き方を試してみる。従来の useEffect + useState によるフェッチパターンには、loading / error / data の三状態を毎回ハンドリングする必要があるという課題があった。Suspense を使えば、コンポーネントは「データが揃った状態」だけを記述すれば良くなる。
+
+TypeScript の satisfies 演算子は、リテラル型を保ちつつ型制約を後付けでチェックできるという、地味だが極めて有用な機能だ。例えば const config = { host: "localhost", port: 8080 } satisfies ServerConfig と書けば、config.port が number ではなく 8080 のリテラル型として推論される。
+
+分散システムにおける冪等性 (idempotency) は、retry とリトライ後の整合性を担保するために避けて通れない設計要件である。HTTP メソッドのうち GET, PUT, DELETE は仕様上 idempotent とされているが、POST は本質的に non-idempotent であり、Idempotency-Key ヘッダのような追加の仕組みが必要になる。
+
+Kubernetes の Pod は、しばしば「VM のようなもの」と説明されるが、これは正確ではない。Pod は複数のコンテナを共有ネットワーク・共有ストレージ空間にまとめる単位であり、sidecar pattern や ambassador pattern を実装する基本ユニットとなる。サイドカーとして Envoy proxy を注入する service mesh の構成は、その典型例である。
+
+機械学習における embeddings の評価には MTEB (Massive Text Embedding Benchmark) がデファクトスタンダードとなりつつある。日本語タスクに関しては JMTEB が存在し、retrieval, classification, clustering の各タスクを通じて、E5 系や multilingual-e5 系モデルがどの程度日本語を扱えるかを定量的に比較できる。
+
+今回は React の Suspense と use フックを組み合わせて、データフェッチの宣言的な書き方を試してみる。従来の useEffect + useState によるフェッチパターンには、loading / error / data の三状態を毎回ハンドリングする必要があるという課題があった。Suspense を使えば、コンポーネントは「データが揃った状態」だけを記述すれば良くなる。
+
+TypeScript の satisfies 演算子は、リテラル型を保ちつつ型制約を後付けでチェックできるという、地味だが極めて有用な機能だ。例えば const config = { host: "localhost", port: 8080 } satisfies ServerConfig と書けば、config.port が number ではなく 8080 のリテラル型として推論される。
+
+分散システムにおける冪等性 (idempotency) は、retry とリトライ後の整合性を担保するために避けて通れない設計要件である。HTTP メソッドのうち GET, PUT, DELETE は仕様上 idempotent とされているが、POST は本質的に non-idempotent であり、Idempotency-Key ヘッダのような追加の仕組みが必要になる。
+
+Kubernetes の Pod は、しばしば「VM のようなもの」と説明されるが、これは正確ではない。Pod は複数のコンテナを共有ネットワーク・共有ストレージ空間にまとめる単位であり、sidecar pattern や ambassador pattern を実装する基本ユニットとなる。サイドカーとして Envoy proxy を注入する service mesh の構成は、その典型例である。
+
+機械学習における embeddings の評価には MTEB (Massive Text Embedding Benchmark) がデファクトスタンダードとなりつつある。日本語タスクに関しては JMTEB が存在し、retrieval, classification, clustering の各タスクを通じて、E5 系や multilingual-e5 系モデルがどの程度日本語を扱えるかを定量的に比較できる。
+
+今回は React の Suspense と use フックを組み合わせて、データフェッチの宣言的な書き方を試してみる。従来の useEffect + useState によるフェッチパターンには、loading / error / data の三状態を毎回ハンドリングする必要があるという課題があった。Suspense を使えば、コンポーネントは「データが揃った状態」だけを記述すれば良くなる。
+
+TypeScript の satisfies 演算子は、リテラル型を保ちつつ型制約を後付けでチェックできるという、地味だが極めて有用な機能だ。例えば const config = { host: "localhost", port: 8080 } satisfies ServerConfig と書けば、config.port が number ではなく 8080 のリテラル型として推論される。
+
+分散システムにおける冪等性 (idempotency) は、retry とリトライ後の整合性を担保するために避けて通れない設計要件である。HTTP メソッドのうち GET, PUT, DELETE は仕様上 idempotent とされているが、POST は本質的に non-idempotent であり、Idempotency-Key ヘッダのような追加の仕組みが必要になる。
+
+Kubernetes の Pod は、しばしば「VM のようなもの」と説明されるが、これは正確ではない。Pod は複数のコンテナを共有ネットワーク・共有ストレージ空間にまとめる単位であり、sidecar pattern や ambassador pattern を実装する基本ユニットとなる。サイドカーとして Envoy proxy を注入する service mesh の構成は、その典型例である。
+
+機械学習における embeddings の評価には MTEB (Massive Text Embedding Benchmark) がデファクトスタンダードとなりつつある。日本語タスクに関しては JMTEB が存在し、retrieval, classification, clustering の各タスクを通じて、E5 系や multilingual-e5 系モデルがどの程度日本語を扱えるかを定量的に比較できる。
+
+今回は React の Suspense と use フックを組み合わせて、データフェッチの宣言的な書き方を試してみる。従来の useEffect + useState によるフェッチパターンには、loading / error / data の三状態を毎回ハンドリングする必要があるという課題があった。Suspense を使えば、コンポーネントは「データが揃った状態」だけを記述すれば良くなる。
+
+TypeScript の satisfies 演算子は、リテラル型を保ちつつ型制約を後付けでチェックできるという、地味だが極めて有用な機能だ。例えば const config = { host: "localhost", port: 8080 } satisfies ServerConfig と書けば、config.port が number ではなく 8080 のリテラル型として推論される。
+
+分散システムにおける冪等性 (idempotency) は、retry とリトライ後の整合性を担保するために避けて通れない設計要件である。HTTP メソッドのうち GET, PUT, DELETE は仕様上 idempotent とされているが、POST は本質的に non-idempotent であり、Idempotency-Key ヘッダのような追加の仕組みが必要になる。
+
+Kubernetes の Pod は、しばしば「VM のようなもの」と説明されるが、これは正確ではない。Pod は複数のコンテナを共有ネットワーク・共有ストレージ空間にまとめる単位であり、sidecar pattern や ambassador pattern を実装する基本ユニットとなる。サイドカーとして Envoy proxy を注入する service mesh の構成は、その典型例である。
+
+機械学習における embeddings の評価には MTEB (Massive Text Embedding Benchmark) がデファクトスタンダードとなりつつある。日本語タスクに関しては JMTEB が存在し、retrieval, classification, clustering の各タスクを通じて、E5 系や multilingual-e5 系モデルがどの程度日本語を扱えるかを定量的に比較できる。

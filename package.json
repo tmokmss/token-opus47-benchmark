@@ -1,0 +1,22 @@
+{
+  "name": "token-opus47-benchmark",
+  "version": "1.0.0",
+  "description": "Benchmark Claude Opus 4.6 vs 4.7 tokenizer differences via Anthropic messages.countTokens",
+  "type": "module",
+  "scripts": {
+    "bench": "tsx src/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.90.0",
+    "csv-stringify": "^6.5.2",
+    "p-limit": "^6.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0"
+  }
+}

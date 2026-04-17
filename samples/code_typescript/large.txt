@@ -1,0 +1,1129 @@
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+import { describe, expect, it } from "vitest";
+import { mergeIntervals } from "./intervals";
+
+describe("mergeIntervals", () => {
+  it("returns empty for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges adjacent intervals", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles single interval", () => {
+    expect(mergeIntervals([[1, 4]])).toEqual([[1, 4]]);
+  });
+});
+
+import { z } from "zod";
+
+const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+  displayName: z.string().min(1).max(80),
+  createdAt: z.coerce.date(),
+  preferences: z
+    .object({
+      locale: z.enum(["en-US", "ja-JP", "fr-FR"]).default("en-US"),
+      theme: z.enum(["light", "dark", "system"]).default("system"),
+    })
+    .default({}),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export async function loadUser(id: string, fetcher: typeof fetch = fetch): Promise<User> {
+  const res = await fetcher(`/api/users/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`failed to load user ${id}: ${res.status}`);
+  const json = await res.json();
+  return UserSchema.parse(json);
+}
+
+export class LRUCache<K, V> {
+  private readonly map = new Map<K, V>();
+  constructor(private readonly capacity: number) {
+    if (capacity <= 0) throw new RangeError("capacity must be positive");
+  }
+
+  get(key: K): V | undefined {
+    const value = this.map.get(key);
+    if (value === undefined) return undefined;
+    this.map.delete(key);
+    this.map.set(key, value);
+    return value;
+  }
+
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value;
+      if (oldest !== undefined) this.map.delete(oldest);
+    }
+    this.map.set(key, value);
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}

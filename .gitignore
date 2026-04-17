@@ -1,0 +1,6 @@
+node_modules/
+results/
+samples/production/
+*.log
+.DS_Store
+.env

@@ -1,0 +1,1833 @@
+{
+  "tools": [
+    {
+      "name": "search_user",
+      "description": "Search user records in the system. Use this tool when the user asks to search a user or any related entity. Returns the searchd user object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Unique identifier of the user. Required when search-ing an existing user."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when search is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "create_ticket",
+      "description": "Create ticket records in the system. Use this tool when the user asks to create a ticket or any related entity. Returns the created ticket object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "Unique identifier of the ticket. Required when create-ing an existing ticket."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when create is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "update_channel",
+      "description": "Update channel records in the system. Use this tool when the user asks to update a channel or any related entity. Returns the updated channel object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "Unique identifier of the channel. Required when update-ing an existing channel."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when update is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      }
+    },
+    {
+      "name": "delete_incident",
+      "description": "Delete incident records in the system. Use this tool when the user asks to delete a incident or any related entity. Returns the deleted incident object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Unique identifier of the incident. Required when delete-ing an existing incident."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when delete is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "incident_id"
+        ]
+      }
+    },
+    {
+      "name": "list_invoice",
+      "description": "List invoice records in the system. Use this tool when the user asks to list a invoice or any related entity. Returns the listd invoice object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "description": "Unique identifier of the invoice. Required when list-ing an existing invoice."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when list is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "invoice_id"
+        ]
+      }
+    },
+    {
+      "name": "get_thread",
+      "description": "Get thread records in the system. Use this tool when the user asks to get a thread or any related entity. Returns the getd thread object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "Unique identifier of the thread. Required when get-ing an existing thread."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when get is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "thread_id"
+        ]
+      }
+    },
+    {
+      "name": "send_release",
+      "description": "Send release records in the system. Use this tool when the user asks to send a release or any related entity. Returns the sendd release object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "description": "Unique identifier of the release. Required when send-ing an existing release."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when send is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "release_id"
+        ]
+      }
+    },
+    {
+      "name": "fetch_order",
+      "description": "Fetch order records in the system. Use this tool when the user asks to fetch a order or any related entity. Returns the fetchd order object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Unique identifier of the order. Required when fetch-ing an existing order."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when fetch is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "validate_message",
+      "description": "Validate message records in the system. Use this tool when the user asks to validate a message or any related entity. Returns the validated message object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "Unique identifier of the message. Required when validate-ing an existing message."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when validate is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "transform_deployment",
+      "description": "Transform deployment records in the system. Use this tool when the user asks to transform a deployment or any related entity. Returns the transformd deployment object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "type": "string",
+            "description": "Unique identifier of the deployment. Required when transform-ing an existing deployment."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when transform is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "deployment_id"
+        ]
+      }
+    },
+    {
+      "name": "search_user",
+      "description": "Search user records in the system. Use this tool when the user asks to search a user or any related entity. Returns the searchd user object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Unique identifier of the user. Required when search-ing an existing user."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when search is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "create_ticket",
+      "description": "Create ticket records in the system. Use this tool when the user asks to create a ticket or any related entity. Returns the created ticket object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "Unique identifier of the ticket. Required when create-ing an existing ticket."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when create is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "update_channel",
+      "description": "Update channel records in the system. Use this tool when the user asks to update a channel or any related entity. Returns the updated channel object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "Unique identifier of the channel. Required when update-ing an existing channel."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when update is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      }
+    },
+    {
+      "name": "delete_incident",
+      "description": "Delete incident records in the system. Use this tool when the user asks to delete a incident or any related entity. Returns the deleted incident object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Unique identifier of the incident. Required when delete-ing an existing incident."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when delete is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "incident_id"
+        ]
+      }
+    },
+    {
+      "name": "list_invoice",
+      "description": "List invoice records in the system. Use this tool when the user asks to list a invoice or any related entity. Returns the listd invoice object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "description": "Unique identifier of the invoice. Required when list-ing an existing invoice."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when list is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "invoice_id"
+        ]
+      }
+    },
+    {
+      "name": "get_thread",
+      "description": "Get thread records in the system. Use this tool when the user asks to get a thread or any related entity. Returns the getd thread object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "Unique identifier of the thread. Required when get-ing an existing thread."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when get is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "thread_id"
+        ]
+      }
+    },
+    {
+      "name": "send_release",
+      "description": "Send release records in the system. Use this tool when the user asks to send a release or any related entity. Returns the sendd release object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "description": "Unique identifier of the release. Required when send-ing an existing release."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when send is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "release_id"
+        ]
+      }
+    },
+    {
+      "name": "fetch_order",
+      "description": "Fetch order records in the system. Use this tool when the user asks to fetch a order or any related entity. Returns the fetchd order object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Unique identifier of the order. Required when fetch-ing an existing order."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when fetch is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "validate_message",
+      "description": "Validate message records in the system. Use this tool when the user asks to validate a message or any related entity. Returns the validated message object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "Unique identifier of the message. Required when validate-ing an existing message."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when validate is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "transform_deployment",
+      "description": "Transform deployment records in the system. Use this tool when the user asks to transform a deployment or any related entity. Returns the transformd deployment object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "type": "string",
+            "description": "Unique identifier of the deployment. Required when transform-ing an existing deployment."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when transform is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "deployment_id"
+        ]
+      }
+    },
+    {
+      "name": "search_user",
+      "description": "Search user records in the system. Use this tool when the user asks to search a user or any related entity. Returns the searchd user object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Unique identifier of the user. Required when search-ing an existing user."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when search is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "create_ticket",
+      "description": "Create ticket records in the system. Use this tool when the user asks to create a ticket or any related entity. Returns the created ticket object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "Unique identifier of the ticket. Required when create-ing an existing ticket."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when create is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "update_channel",
+      "description": "Update channel records in the system. Use this tool when the user asks to update a channel or any related entity. Returns the updated channel object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "Unique identifier of the channel. Required when update-ing an existing channel."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when update is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      }
+    },
+    {
+      "name": "delete_incident",
+      "description": "Delete incident records in the system. Use this tool when the user asks to delete a incident or any related entity. Returns the deleted incident object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Unique identifier of the incident. Required when delete-ing an existing incident."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when delete is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "incident_id"
+        ]
+      }
+    },
+    {
+      "name": "list_invoice",
+      "description": "List invoice records in the system. Use this tool when the user asks to list a invoice or any related entity. Returns the listd invoice object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "description": "Unique identifier of the invoice. Required when list-ing an existing invoice."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when list is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "invoice_id"
+        ]
+      }
+    },
+    {
+      "name": "get_thread",
+      "description": "Get thread records in the system. Use this tool when the user asks to get a thread or any related entity. Returns the getd thread object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "Unique identifier of the thread. Required when get-ing an existing thread."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when get is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "thread_id"
+        ]
+      }
+    },
+    {
+      "name": "send_release",
+      "description": "Send release records in the system. Use this tool when the user asks to send a release or any related entity. Returns the sendd release object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "description": "Unique identifier of the release. Required when send-ing an existing release."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when send is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "release_id"
+        ]
+      }
+    },
+    {
+      "name": "fetch_order",
+      "description": "Fetch order records in the system. Use this tool when the user asks to fetch a order or any related entity. Returns the fetchd order object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Unique identifier of the order. Required when fetch-ing an existing order."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when fetch is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "validate_message",
+      "description": "Validate message records in the system. Use this tool when the user asks to validate a message or any related entity. Returns the validated message object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "Unique identifier of the message. Required when validate-ing an existing message."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when validate is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "transform_deployment",
+      "description": "Transform deployment records in the system. Use this tool when the user asks to transform a deployment or any related entity. Returns the transformd deployment object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "type": "string",
+            "description": "Unique identifier of the deployment. Required when transform-ing an existing deployment."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when transform is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "deployment_id"
+        ]
+      }
+    },
+    {
+      "name": "search_user",
+      "description": "Search user records in the system. Use this tool when the user asks to search a user or any related entity. Returns the searchd user object including its identifier and current state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Unique identifier of the user. Required when search-ing an existing user."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text query for fuzzy search. Used when search is search."
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "archived",
+                  "pending",
+                  "deleted"
+                ]
+              },
+              "created_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous call."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+今回は React の Suspense と use フックを組み合わせて、データフェッチの宣言的な書き方を試してみる。従来の useEffect + useState によるフェッチパターンには、loading / error / data の三状態を毎回ハンドリングする必要があるという課題があった。Suspense を使えば、コンポーネントは「データが揃った状態」だけを記述すれば良くなる。
+
+TypeScript の satisfies 演算子は、リテラル型を保ちつつ型制約を後付けでチェックできるという、地味だが極めて有用な機能だ。例えば const config = { host: "localhost", port: 8080 } satisfies ServerConfig と書けば、config.port が number ではなく 8080 のリテラル型として推論される。
+
+分散システムにおける冪等性 (idempotency) は、retry とリトライ後の整合性を担保するために避けて通れない設計要件である。HTTP メソッドのうち GET, PUT, DELETE は仕様上 idempotent とされているが、POST は本質的に non-idempotent であり、Idempotency-Key ヘッダのような追加の仕組みが必要になる。
