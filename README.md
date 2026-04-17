@@ -13,6 +13,50 @@ returns the exact number of input tokens that would be charged for a real
 `messages.create` call. The endpoint itself is billed at $0 per token, so this
 benchmark can be re-run freely.
 
+## Headline result
+
+**Overall ratio (4.7 / 4.6): 1.072x** — but the spread by content shape is enormous, and the pattern is clean: **Latin-script languages get hit hard, everything else is essentially unchanged.**
+
+### By prose language
+
+| Language | Avg ratio (4.7 / 4.6) | 4.6 chars/token | 4.7 chars/token |
+|---|---|---|---|
+| Chinese (zh)   | **1.004x** | 0.92 | 0.92 |
+| Hindi (hi)     | **1.005x** | 1.44 | 1.44 |
+| Japanese (ja)  | **1.005x** | 0.98 | 0.98 |
+| Korean (ko)    | **1.006x** | 0.99 | 0.99 |
+| Russian (ru)   | **1.011x** | 2.82 | 2.81 |
+| French (fr)    | **1.321x** | 3.40 | 2.56 |
+| German (de)    | **1.509x** | 3.13 | 2.10 |
+| English (en)   | **1.614x** | 5.20 | 3.30 |
+
+Spread across languages: **0.610** (Chinese 1.004x → English 1.614x).
+
+### By non-prose category
+
+| Category | Avg ratio | Note |
+|---|---|---|
+| markdown_table  | 1.006x | unchanged |
+| json_data       | 1.019x | unchanged |
+| ja_ocr_like     | 1.025x | unchanged |
+| numbers_dense   | 1.047x | small bump |
+| ja_en_mixed     | 1.112x | mixed JA/EN tech blog |
+| json_schema     | 1.134x | tool-definition JSON |
+| code_typescript | 1.245x | code grows ~25–30% |
+| code_python     | 1.295x | code grows ~25–30% |
+
+### Takeaways
+
+- **English-heavy prompts cost ~60% more input tokens on 4.7.** German +51%, French +32%.
+- **CJK and other non-Latin scripts (zh/ja/ko/hi/ru) are essentially unchanged** — within 1.1% across the board.
+- **Code grows ~25–30%**, consistent with code being mostly English keywords + ASCII punctuation.
+- **Structured data (JSON records, Markdown tables, OCR-like text) is essentially unchanged** because the heavy hitters are non-tokenized whitespace and Japanese/Chinese characters.
+- Within each category, the ratio is **size-independent** — small/medium/large sit within ~1% of each other. The ratio is a function of *content shape*, not *length*.
+- **Operational implication:** if your prompts are English-dominant (e.g. system prompt + tools in English), expect a meaningful input-cost increase on 4.7. If your user content is non-Latin script, you'll see almost no change.
+
+> Run on 2026-04-17 with 48 samples × 2 models = 96 `countTokens` calls.
+> Reproduce with `npm run bench` (regenerates `results/raw.csv` and `results/summary.md` locally — both are `.gitignore`d).
+
 ## Prerequisites
 
 - Node.js 20.6+ (for `process.loadEnvFile`)
