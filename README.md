@@ -85,7 +85,7 @@ The headline implication: **when you attach a high-resolution image, 4.7 is actu
 - **Operational implication:** if your prompts are English-dominant (e.g. system prompt + tools in English), expect a meaningful input-cost increase on 4.7. If your user content is non-Latin script, you'll see almost no change. If you attach screenshots/photos, decide per-use-case: let 4.7 see the full resolution when fine detail matters (UIs, charts, docs), or downsample to ≤ 1.15 MP when it doesn't.
 
 > Run on 2026-04-17 with 58 samples (48 text + 10 image) × 2 models = 116 `countTokens` calls.
-> Reproduce with `npm run bench` (regenerates `results/raw.csv` and `results/summary.md` locally — both are `.gitignore`d).
+> Reproduce with `npm run bench` (regenerates `results/raw.csv` and `results/summary.md`).
 
 ## Prerequisites
 
@@ -119,19 +119,6 @@ This walks every `samples/<category>/{small,medium,large}.txt`, calls
 
 Concurrency is capped at 10 in-flight requests; the SDK handles retries with
 exponential backoff.
-
-## Adding a real production prompt
-
-The `samples/production/` directory is `.gitignore`d. Drop any of the following
-files there to have your real prompt measured alongside the synthetic samples:
-
-- `user.txt` — the user message (required for the production sample to be picked up)
-- `system.txt` — optional system prompt; included in the `system` field
-- `tools.json` — optional tools array; either a top-level array or `{ "tools": [...] }`
-
-When `user.txt` is present, the production sample is measured against both
-models and gets its own row in `raw.csv` plus a cost-impact line in
-`summary.md`.
 
 ## Sample regeneration
 
@@ -173,8 +160,7 @@ samples/
   markdown_table/
   numbers_dense/  # SKU + qty + price + date + phone, packed
   images/         # PNGs at varied aspect ratios + resolutions
-  production/     # gitignored — drop real prompts here
-results/          # gitignored output
+results/          # benchmark output (raw.csv + summary.md)
 scripts/
   generate-samples.ts  # synthetic-category generator
   fetch-wikipedia.ts   # multilingual prose fetcher
